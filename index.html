@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Properties | Mahendra Khan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #0f1216;
+            --card-bg: #1a1e23;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --whatsapp: #25D366;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .main-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-section {
+            height: 250px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .roof-design {
+            width: 220px;
+            height: 40px;
+            position: relative;
+            margin-bottom: -15px;
+        }
+
+        .roof-line-left, .roof-line-right {
+            position: absolute;
+            width: 52%;
+            height: 2px;
+            background: var(--gold);
+            top: 20px;
+        }
+
+        .roof-line-left { left: 0; transform: rotate(-15deg); border-radius: 2px 0 0 2px; }
+        .roof-line-right { right: 0; transform: rotate(15deg); border-radius: 0 2px 2px 0; }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; z-index: 10; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold); margin: 0; letter-spacing: 2px; }
+        .circle-4 { width: 38px; height: 38px; border: 1.5px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-weight: 700; font-size: 22px; }
+        .sub-text { color: var(--gold); font-size: 22px; letter-spacing: 6px; font-weight: 300; margin-top: -5px; }
+
+        .profile-info { padding: 25px; text-align: center; }
+        .name { font-size: 24px; font-weight: 600; margin-bottom: 5px; }
+        .title { color: var(--gold); font-size: 13px; margin-bottom: 20px; }
+
+        .location-box {
+            background: rgba(255,255,255,0.03);
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            margin-bottom: 20px;
+            border: 0.5px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .btn-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .btn { text-decoration: none; padding: 15px; border-radius: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-call { background: var(--gold); color: var(--dark-bg); }
+        .btn-wa { border: 1px solid var(--whatsapp); color: var(--whatsapp); }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .action-btn {
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--gold);
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 12px;
+            border: 1px solid var(--gold);
+        }
+
+        /* Property Gallery Section */
+        .gallery-container {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .add-photo-btn {
+            background: var(--gold);
+            color: var(--dark-bg);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #view-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            min-height: 50px;
+        }
+
+        .property-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        footer { margin-top: 25px; font-size: 10px; color: #444; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="hero-section">
+        <div class="roof-design">
+            <div class="roof-line-left"></div>
+            <div class="roof-line-right"></div>
+        </div>
+        <div class="logo-area">
+            <h1 class="logo-text">SAGAR</h1>
+            <div class="circle-4">4</div>
+        </div>
+        <div class="sub-text">PROPERTIES</div>
+    </div>
+
+    <div class="profile-info">
+        <div class="name">Mahendra Khan</div>
+        <div class="title">PROFESSIONAL PROPERTY DEALER</div>
+
+        <div class="location-box">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+                <strong>Near New Sagar Hotel</strong><br>
+                <small>Bedal Road, Falna (Pali), Rajasthan</small>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="tel:+919785085019" class="btn btn-call"><i class="fa-solid fa-phone"></i> CALL NOW</a>
+            <a href="https://wa.me/919785085019" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> WHATSAPP CHAT</a>
+        </div>
+
+        <div class="action-grid">
+            <a href="https://wa.me/919785085019?text=I%20want%20to%20BUY" class="action-btn">BUY</a>
+            <a href="https://wa.me/919785085019?text=I%20want%20to%20RENT" class="action-btn">RENT</a>
+            <a href="https://wa.me/919785085019?text=I%20want%20to%20SELL" class="action-btn">SELL</a>
+        </div>
+
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <span style="font-size: 14px; font-weight: 600; color: var(--gold);">PROPERTY PHOTOS</span>
+                <label for="pInput" class="add-photo-btn">+ ADD PHOTO</label>
+                <input type="file" id="pInput" style="display:none" multiple accept="image/*" onchange="previewImages(event)">
+            </div>
+            <div id="view-photos-grid">
+                <p id="no-photo-text" style="grid-column: span 3; font-size: 11px; opacity: 0.5;">No photos added yet.</p>
+            </div>
+        </div>
+
+        <footer>© 2026 SAGAR PROPERTIES</footer>
+    </div>
+</div>
+
+<script>
+    function previewImages(event) {
+        const grid = document.getElementById('view-photos-grid');
+        const noPhotoText = document.getElementById('no-photo-text');
+        const files = event.target.files;
+
+        if (files.length > 0) noPhotoText.style.display = 'none';
+
+        for (let i = 0; i < files.length; i++) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.createElement('img');
+                img.src = e.target.result;
+                img.classList.add('property-img');
+                grid.appendChild(img);
+            }
+            reader.readAsDataURL(files[i]);
+        }
+    }
+</script>
+
+</body>
+      </html>
